@@ -1,0 +1,460 @@
+{
+ "word": "die Einigung",
+ "stories": [
+  {
+   "title": "Berlin's coalition talks approach their deadline",
+   "titleDe": "Berlin: Die Zeit für die Koalitionsgespräche wird knapp",
+   "topic": "Berlin",
+   "kind": "News",
+   "summary": "Three parties hope to present an agreement on January 4. Funding remains a difficult issue, and approval from party members is still ahead.",
+   "summaryDe": "Drei Parteien wollen am 4. Januar ihren Vertrag vorstellen. Die Finanzen sind noch ein schwieriges Thema, und die Mitglieder müssen noch entscheiden.",
+   "links": [
+    {
+     "title": "dpa report on n-tv, December 30",
+     "url": "https://www.n-tv.de/regionales/berlin-und-brandenburg/Rot-gruen-rote-Koalitionsgespraeche-vor-der-Ziellinie-id31688288.html"
+    },
+    {
+     "title": "SPD Berlin: membership vote",
+     "url": "https://spd.berlin/mitgliedervotum-2027/"
+    },
+    {
+     "title": "Joint statement on Berlin's finances",
+     "url": "https://spd.berlin/pressemitteilung/die-berliner-haushaltspolitik-braucht-eine-grundlegende-neuausrichtung/"
+    }
+   ],
+   "body": [
+    [
+     {
+      "de": "Die Linke, die Grünen und die SPD möchten in Berlin zusammen regieren.",
+      "en": "The Left, the Greens and the SPD want to govern Berlin together."
+     },
+     {
+      "de": "Heute suchen ihre Vertreter weiter nach einer Einigung.",
+      "en": "Today their representatives continue looking for an agreement."
+     },
+     {
+      "de": "Für den 4. Januar ist die Vorstellung des Koalitionsvertrags geplant.",
+      "en": "The presentation of the coalition agreement is planned for January 4."
+     }
+    ],
+    [
+     {
+      "de": "Ein schwieriger Punkt ist der Haushalt des Landes Berlin.",
+      "en": "One difficult issue is the budget of the state of Berlin."
+     },
+     {
+      "de": "Die Parteien müssen entscheiden, woher mehr Geld kommen kann und wo sie sparen können.",
+      "en": "The parties must decide where more money can come from and where they can save."
+     },
+     {
+      "de": "Die SPD plant eine digitale Abstimmung ihrer Mitglieder vom 4. bis zum 19. Januar.",
+      "en": "The SPD plans an online vote of its members from January 4 through January 19."
+     },
+     {
+      "de": "Das Ergebnis ist für die Partei verbindlich.",
+      "en": "The result is binding on the party."
+     }
+    ]
+   ],
+   "whyItMatters": [
+    [
+     {
+      "de": "Ein Koalitionsvertrag beschreibt, was die Parteien in der Regierung gemeinsam tun wollen.",
+      "en": "A coalition agreement describes what the parties want to do together in government."
+     },
+     {
+      "de": "Die Vorstellung eines Vertrags bedeutet noch nicht, dass die neue Regierung im Amt ist.",
+      "en": "Presenting an agreement does not yet mean that the new government is in office."
+     }
+    ]
+   ],
+   "glossary": [
+    {
+     "forms": [
+      "regieren"
+     ],
+     "headword": "regieren",
+     "meaning": "to govern"
+    },
+    {
+     "forms": [
+      "Vertreter"
+     ],
+     "headword": "der Vertreter",
+     "meaning": "representative"
+    },
+    {
+     "forms": [
+      "Einigung"
+     ],
+     "headword": "die Einigung",
+     "meaning": "agreement"
+    },
+    {
+     "forms": [
+      "Vorstellung"
+     ],
+     "headword": "die Vorstellung",
+     "meaning": "presentation"
+    },
+    {
+     "forms": [
+      "Koalitionsvertrags"
+     ],
+     "headword": "der Koalitionsvertrag",
+     "meaning": "coalition agreement"
+    },
+    {
+     "forms": [
+      "Haushalt"
+     ],
+     "headword": "der Haushalt",
+     "meaning": "budget"
+    },
+    {
+     "forms": [
+      "sparen"
+     ],
+     "headword": "sparen",
+     "meaning": "to save"
+    },
+    {
+     "forms": [
+      "Abstimmung"
+     ],
+     "headword": "die Abstimmung",
+     "meaning": "vote"
+    },
+    {
+     "forms": [
+      "Mitglieder"
+     ],
+     "headword": "das Mitglied",
+     "meaning": "member"
+    },
+    {
+     "forms": [
+      "verbindlich"
+     ],
+     "headword": "verbindlich",
+     "meaning": "binding"
+    },
+    {
+     "forms": [
+      "Regierung"
+     ],
+     "headword": "die Regierung",
+     "meaning": "government"
+    },
+    {
+     "forms": [
+      "im Amt"
+     ],
+     "headword": "im Amt sein",
+     "meaning": "to be in office"
+    }
+   ]
+  },
+  {
+   "title": "Germany's hourly minimum wage will rise",
+   "titleDe": "Mehr Geld pro Stunde: Der Mindestlohn steigt",
+   "topic": "Germany",
+   "kind": "News",
+   "summary": "From January 1, the statutory minimum wage will be €14.60 an hour before deductions. The monthly minijob earnings limit will also increase.",
+   "summaryDe": "Ab Januar gilt ein gesetzlicher Mindestlohn von 14,60 Euro brutto pro Stunde. Auch die Verdienstgrenze für Minijobs wird höher.",
+   "links": [
+    {
+     "title": "Federal Ministry of Labour, December 29",
+     "url": "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/mindestlohn-steigt-zum-ersten-januar-2027.html"
+    },
+    {
+     "title": "Minimum wage adjustment regulation",
+     "url": "https://www.gesetze-im-internet.de/milov5/BJNR10C0A0025.html"
+    },
+    {
+     "title": "Federal government: January changes",
+     "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604"
+    }
+   ],
+   "body": [
+    [
+     {
+      "de": "Wer zum gesetzlichen Mindestlohn arbeitet, bekommt ab Januar mehr Geld für eine Stunde Arbeit.",
+      "en": "Anyone working at the statutory minimum wage will get more money for an hour of work from January."
+     },
+     {
+      "de": "Der Betrag liegt dann bei 14,60 Euro brutto.",
+      "en": "The amount will then be €14.60 gross."
+     },
+     {
+      "de": "Im Jahr 2026 waren es 13,90 Euro.",
+      "en": "In 2026 it was €13.90."
+     },
+     {
+      "de": "Das sind also 70 Cent mehr pro Stunde.",
+      "en": "That is 70 cents more per hour."
+     }
+    ],
+    [
+     {
+      "de": "Auch bei Minijobs ändert sich etwas.",
+      "en": "Something is changing for minijobs too."
+     },
+     {
+      "de": "Die monatliche Verdienstgrenze steigt von 603 auf 633 Euro.",
+      "en": "The monthly earnings limit rises from €603 to €633."
+     },
+     {
+      "de": "Eine unabhängige Kommission soll bis Ende Juni 2027 über die nächste Anpassung entscheiden.",
+      "en": "An independent commission is due to decide on the next adjustment by the end of June 2027."
+     }
+    ]
+   ],
+   "whyItMatters": [
+    [
+     {
+      "de": "Für Beschäftigte mit niedrigem Lohn kann das höhere Einkommen im Alltag helfen.",
+      "en": "For employees on low wages, the higher income can help with everyday expenses."
+     },
+     {
+      "de": "Wer einen Minijob hat, sollte die neue Grenze kennen.",
+      "en": "Anyone with a minijob should know the new limit."
+     }
+    ]
+   ],
+   "glossary": [
+    {
+     "forms": [
+      "gesetzlichen"
+     ],
+     "headword": "gesetzlich",
+     "meaning": "statutory, required by law"
+    },
+    {
+     "forms": [
+      "Mindestlohn"
+     ],
+     "headword": "der Mindestlohn",
+     "meaning": "minimum wage"
+    },
+    {
+     "forms": [
+      "Betrag"
+     ],
+     "headword": "der Betrag",
+     "meaning": "amount"
+    },
+    {
+     "forms": [
+      "brutto"
+     ],
+     "headword": "brutto",
+     "meaning": "gross, before deductions"
+    },
+    {
+     "forms": [
+      "Stunde"
+     ],
+     "headword": "die Stunde",
+     "meaning": "hour"
+    },
+    {
+     "forms": [
+      "Verdienstgrenze"
+     ],
+     "headword": "die Verdienstgrenze",
+     "meaning": "earnings limit"
+    },
+    {
+     "forms": [
+      "steigt"
+     ],
+     "headword": "steigen",
+     "meaning": "to rise"
+    },
+    {
+     "forms": [
+      "unabhängige"
+     ],
+     "headword": "unabhängig",
+     "meaning": "independent"
+    },
+    {
+     "forms": [
+      "Kommission"
+     ],
+     "headword": "die Kommission",
+     "meaning": "commission"
+    },
+    {
+     "forms": [
+      "Anpassung"
+     ],
+     "headword": "die Anpassung",
+     "meaning": "adjustment"
+    },
+    {
+     "forms": [
+      "Beschäftigte"
+     ],
+     "headword": "der/die Beschäftigte",
+     "meaning": "employee"
+    },
+    {
+     "forms": [
+      "Einkommen"
+     ],
+     "headword": "das Einkommen",
+     "meaning": "income"
+    }
+   ]
+  },
+  {
+   "title": "A new year brings new public transport fares",
+   "titleDe": "Neue Fahrpreise für Bus und Bahn",
+   "topic": "Berlin",
+   "kind": "News",
+   "summary": "Several ticket prices in Berlin and Brandenburg are changing on January 1. The single Berlin AB ticket stays at €4.",
+   "summaryDe": "Am 1. Januar ändern sich mehrere Ticketpreise in Berlin und Brandenburg. Eine einzelne Fahrt in Berlin AB kostet weiterhin vier Euro.",
+   "links": [
+    {
+     "title": "VBB fare announcement",
+     "url": "https://unternehmen.vbb.de/presse/neue-fahrpreise-im-vbb-zum-1-januar-2027-1/"
+    },
+    {
+     "title": "DB Regio fare overview",
+     "url": "https://www.dbregio-berlin-brandenburg.de/db-regio-no/aktuelles/punkt3/Ab-1-Januar-2027-Neue-Fahrpreise-im-VBB-Tarif-14063830"
+    },
+    {
+     "title": "rbb24: Fare changes",
+     "url": "https://www.rbb24.de/panorama/beitrag/2026/09/vbb-ticket-preise-erhoehung-berlin-brandenburg.html"
+    }
+   ],
+   "body": [
+    [
+     {
+      "de": "Bus- und Bahnfahrgäste müssen ab Januar für einige Tickets mehr bezahlen.",
+      "en": "From January, bus and rail passengers will have to pay more for some tickets."
+     },
+     {
+      "de": "Der VBB erhöht die Preise im Durchschnitt um 3,72 Prozent.",
+      "en": "The VBB is increasing prices by an average of 3.72 percent."
+     },
+     {
+      "de": "Das Einzelticket für Berlin AB kostet aber auch im neuen Jahr vier Euro.",
+      "en": "But the single ticket for Berlin AB will cost four euros in the new year too."
+     }
+    ],
+    [
+     {
+      "de": "Die Vier-Fahrten-Karte kostet bisher 12,40 Euro.",
+      "en": "The four-trip ticket currently costs €12.40."
+     },
+     {
+      "de": "Ab Januar muss man dafür 13,20 Euro bezahlen.",
+      "en": "From January it will cost €13.20."
+     },
+     {
+      "de": "Für die Kurzstrecke in Berlin kommen zehn Cent zum bisherigen Preis dazu.",
+      "en": "For a short trip in Berlin, ten cents will be added to the current price."
+     },
+     {
+      "de": "Alte Tickets zum Entwerten, deren Preis sich ändert, kann man noch bis Ende Juni 2027 nutzen.",
+      "en": "Old tickets that need to be validated and whose price is changing can still be used until the end of June 2027."
+     }
+    ]
+   ],
+   "whyItMatters": [
+    [
+     {
+      "de": "Wer regelmäßig mit Bus oder Bahn fährt, kann die Kosten für das neue Jahr besser planen.",
+      "en": "People who take buses or trains regularly can plan their costs for the new year better."
+     },
+     {
+      "de": "Auch die Gültigkeit alter Tickets ist dabei wichtig.",
+      "en": "The validity of old tickets is important too."
+     }
+    ]
+   ],
+   "glossary": [
+    {
+     "forms": [
+      "Bahnfahrgäste"
+     ],
+     "headword": "der Bahnfahrgast",
+     "meaning": "passenger"
+    },
+    {
+     "forms": [
+      "erhöht"
+     ],
+     "headword": "erhöhen",
+     "meaning": "to increase"
+    },
+    {
+     "forms": [
+      "im Durchschnitt"
+     ],
+     "headword": "im Durchschnitt",
+     "meaning": "on average"
+    },
+    {
+     "forms": [
+      "Einzelticket"
+     ],
+     "headword": "das Einzelticket",
+     "meaning": "single ticket"
+    },
+    {
+     "forms": [
+      "bisher"
+     ],
+     "headword": "bisher",
+     "meaning": "until now"
+    },
+    {
+     "forms": [
+      "Kurzstrecke"
+     ],
+     "headword": "die Kurzstrecke",
+     "meaning": "short trip"
+    },
+    {
+     "forms": [
+      "Entwerten"
+     ],
+     "headword": "entwerten",
+     "meaning": "to validate a ticket"
+    },
+    {
+     "forms": [
+      "regelmäßig"
+     ],
+     "headword": "regelmäßig",
+     "meaning": "regularly"
+    },
+    {
+     "forms": [
+      "Kosten"
+     ],
+     "headword": "die Kosten",
+     "meaning": "costs"
+    },
+    {
+     "forms": [
+      "Gültigkeit"
+     ],
+     "headword": "die Gültigkeit",
+     "meaning": "validity"
+    },
+    {
+     "forms": [
+      "planen"
+     ],
+     "headword": "planen",
+     "meaning": "to plan"
+    }
+   ]
+  }
+ ]
+}
