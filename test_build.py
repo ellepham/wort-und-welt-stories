@@ -8,15 +8,25 @@ from pathlib import Path
 from build import build
 
 TODAY = date(2026, 12, 31)
+
+
+def commons(licence="CC BY-SA 4.0", **changes):
+    """Stands in for Wikimedia Commons."""
+    info = {"mime": "image/jpeg", "width": 4000, "height": 3000, "thumburl": "https://thumb.wikimedia.org/a/1280px-A.jpg?x=1",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:A.jpg",
+            "extmetadata": {"LicenseShortName": {"value": licence}, "Artist": {"value": '<a href="//x">Ann &amp; Bo</a>'}}, **changes}
+    return lambda title: {"imageinfo": [info]}
+
+
 EXAMPLE = json.loads((Path(__file__).parent / "example.json").read_text(encoding="utf-8"))
 
 
 class BuildTests(unittest.TestCase):
-    def run_build(self, files):
+    def run_build(self, files, **options):
         with tempfile.TemporaryDirectory() as folder:
             for name, content in files.items():
                 Path(folder, name).write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
-            return build(Path(folder), TODAY)
+            return build(Path(folder), TODAY, **options)
 
     def assert_left_out(self, change, message):
         edition = copy.deepcopy(EXAMPLE)
@@ -53,6 +63,27 @@ class BuildTests(unittest.TestCase):
     def test_broken_json_and_future_days_are_left_out(self):
         latest, problems = self.run_build({"2026-12-31.json": "{", "2027-01-01.json": EXAMPLE, "notes.txt": "x"})
         self.assertEqual((latest["stories"], len(problems)), ([], 3))
+
+    def test_photo_gets_its_credit_and_is_looked_up_once(self):
+        edition = copy.deepcopy(EXAMPLE)
+        edition["stories"][0]["photo"] = "File:A.jpg"
+        files = {"2026-12-31.json": edition}
+        latest, problems = self.run_build(files, ask=commons())
+        photo = latest["stories"][0]["photo"]
+        self.assertEqual((photo["url"], photo["credit"], problems),
+                         ("https://thumb.wikimedia.org/a/1280px-A.jpg", "Ann & Bo, CC BY-SA 4.0, via Wikimedia Commons", []))
+        again, problems = self.run_build(files, known={"2026-12-31-1": photo}, ask=None)
+        self.assertEqual((again, problems), (latest, []))
+
+    def test_unusable_photo_is_left_out_but_the_story_stays(self):
+        edition = copy.deepcopy(EXAMPLE)
+        edition["stories"][0]["photo"] = "File:A.jpg"
+        def offline(title): raise OSError("offline")
+        for ask in [commons("CC BY-NC 4.0"), commons("Fair use"), commons("CC BY-ND 4.0"), commons(mime="image/png"),
+                    commons(width=900), commons(height=5000), lambda title: {"missing": True}, offline]:
+            latest, problems = self.run_build({"2026-12-31.json": edition}, ask=ask)
+            self.assertEqual((len(latest["stories"]), len(problems)), (1, 1))
+            self.assertNotIn("photo", latest["stories"][0])
 
 
 if __name__ == "__main__":
