@@ -1,0 +1,36 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths: [editions/**, build.py, test_build.py, example.json, .github/workflows/publish.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m unittest
+      - name: Check editions and build latest.json
+        id: build
+        continue-on-error: true
+        run: python3 build.py
+      - name: Save latest.json
+        run: |
+          git add -A latest.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build latest.json"
+          git push
+      - name: Report editions that were left out
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "At least one edition failed its check. See the build step."
+          exit 1

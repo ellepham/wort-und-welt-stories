@@ -1,0 +1,249 @@
+{
+ "word": "der Neubau",
+ "stories": [
+  {
+   "title": "Berlin is building more homes again",
+   "titleDe": "Berlin baut wieder mehr Wohnungen",
+   "topic": "Berlin",
+   "kind": "News",
+   "summary": "The city expects about 13,500 new homes for 2026. That is more than last year, but fewer than before.",
+   "summaryDe": "Die Stadt rechnet für 2026 mit etwa 13.500 neuen Wohnungen. Das sind mehr als im Vorjahr, aber weniger als früher.",
+   "links": [
+    {
+     "title": "dpa report in Volksstimme",
+     "url": "https://www.volksstimme.de/panorama/beim-neubau-geht-es-in-berlin-wieder-aufwarts-4378742"
+    },
+    {
+     "title": "City of Berlin news page",
+     "url": "https://www.berlin.de/aktuelles/10836413-958090-neubauzahlen-in-berlin-ziehen-wieder-an.html"
+    }
+   ],
+   "body": [
+    [
+     {
+      "de": "In Berlin entstehen wieder mehr neue Wohnungen.",
+      "en": "More new homes are being built in Berlin again."
+     },
+     {
+      "de": "Die Stadt schätzt die Zahl für 2026 auf etwa 13.500.",
+      "en": "The city estimates the number for 2026 at about 13,500."
+     }
+    ],
+    [
+     {
+      "de": "Im Jahr davor waren es 11.000.",
+      "en": "The year before, it was 11,000."
+     },
+     {
+      "de": "Das hat Bausenator Christian Gaebler der Nachrichtenagentur dpa gesagt.",
+      "en": "Christian Gaebler, Berlin’s senator for building, told the news agency dpa."
+     },
+     {
+      "de": "Das genaue Ergebnis kommt erst im Frühjahr.",
+      "en": "The exact result will not come until spring."
+     }
+    ],
+    [
+     {
+      "de": "Früher hat Berlin noch mehr gebaut.",
+      "en": "Berlin used to build even more."
+     },
+     {
+      "de": "Im Jahr 2024 wurden rund 15.300 Wohnungen fertig.",
+      "en": "In 2024, around 15,300 homes were finished."
+     }
+    ]
+   ],
+   "whyItMatters": [
+    [
+     {
+      "de": "In Berlin fehlen seit Jahren Wohnungen.",
+      "en": "Berlin has been short of homes for years."
+     },
+     {
+      "de": "Mehr Neubau kann helfen, aber die Suche bleibt schwierig.",
+      "en": "More new buildings can help, but the search remains difficult."
+     }
+    ]
+   ],
+   "glossary": [
+    {
+     "forms": [
+      "Wohnungen"
+     ],
+     "headword": "die Wohnung",
+     "meaning": "apartment"
+    },
+    {
+     "forms": [
+      "neue"
+     ],
+     "headword": "neu",
+     "meaning": "new"
+    },
+    {
+     "forms": [
+      "Stadt"
+     ],
+     "headword": "die Stadt",
+     "meaning": "city"
+    },
+    {
+     "forms": [
+      "entstehen"
+     ],
+     "headword": "entstehen",
+     "meaning": "to come into being"
+    },
+    {
+     "forms": [
+      "mehr"
+     ],
+     "headword": "mehr",
+     "meaning": "more"
+    },
+    {
+     "forms": [
+      "schätzt"
+     ],
+     "headword": "schätzen",
+     "meaning": "to estimate"
+    },
+    {
+     "forms": [
+      "Ergebnis"
+     ],
+     "headword": "das Ergebnis",
+     "meaning": "result"
+    },
+    {
+     "forms": [
+      "Zahl"
+     ],
+     "headword": "die Zahl",
+     "meaning": "number"
+    },
+    {
+     "forms": [
+      "etwa"
+     ],
+     "headword": "etwa",
+     "meaning": "about, roughly"
+    },
+    {
+     "forms": [
+      "Jahr",
+      "Jahren"
+     ],
+     "headword": "das Jahr",
+     "meaning": "year"
+    },
+    {
+     "forms": [
+      "davor"
+     ],
+     "headword": "davor",
+     "meaning": "before that"
+    },
+    {
+     "forms": [
+      "Bausenator"
+     ],
+     "headword": "der Bausenator",
+     "meaning": "senator for building"
+    },
+    {
+     "forms": [
+      "Nachrichtenagentur"
+     ],
+     "headword": "die Nachrichtenagentur",
+     "meaning": "news agency"
+    },
+    {
+     "forms": [
+      "gesagt"
+     ],
+     "headword": "sagen",
+     "meaning": "to say"
+    },
+    {
+     "forms": [
+      "genaue"
+     ],
+     "headword": "genau",
+     "meaning": "exact"
+    },
+    {
+     "forms": [
+      "erst im Frühjahr"
+     ],
+     "headword": "erst im Frühjahr",
+     "meaning": "not until spring"
+    },
+    {
+     "forms": [
+      "Früher"
+     ],
+     "headword": "früher",
+     "meaning": "in the past, used to"
+    },
+    {
+     "forms": [
+      "gebaut"
+     ],
+     "headword": "bauen",
+     "meaning": "to build"
+    },
+    {
+     "forms": [
+      "rund"
+     ],
+     "headword": "rund",
+     "meaning": "around, about"
+    },
+    {
+     "forms": [
+      "fertig"
+     ],
+     "headword": "fertig",
+     "meaning": "finished"
+    },
+    {
+     "forms": [
+      "fehlen"
+     ],
+     "headword": "fehlen",
+     "meaning": "to be missing"
+    },
+    {
+     "forms": [
+      "Neubau"
+     ],
+     "headword": "der Neubau",
+     "meaning": "new building, new construction"
+    },
+    {
+     "forms": [
+      "helfen"
+     ],
+     "headword": "helfen",
+     "meaning": "to help"
+    },
+    {
+     "forms": [
+      "Suche"
+     ],
+     "headword": "die Suche",
+     "meaning": "search"
+    },
+    {
+     "forms": [
+      "schwierig"
+     ],
+     "headword": "schwierig",
+     "meaning": "difficult"
+    }
+   ]
+  }
+ ]
+}

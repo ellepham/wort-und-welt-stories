@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Checks every file in editions/ and builds latest.json, the only file the app reads.
+
+A file that fails a check is left out, so a bad edition never reaches the app.
+Exits with 1 when any file was left out.
+"""
+import json
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+KEEP_DAYS = 30
+KINDS = {"News", "Explainer"}
+
+
+class Problem(Exception):
+    pass
+
+
+def need(condition, message):
+    if not condition:
+        raise Problem(message)
+
+
+def fields(value, required, where):
+    need(isinstance(value, dict), f"{where}: must be an object")
+    missing, extra = set(required) - set(value), set(value) - set(required)
+    need(not missing, f"{where}: missing {sorted(missing)}")
+    need(not extra, f"{where}: unknown fields {sorted(extra)}")
+
+
+def text(value, longest, where):
+    need(isinstance(value, str) and value.strip() == value and value, f"{where}: empty, not text, or has outer spaces")
+    need(len(value) <= longest, f"{where}: {len(value)} characters, at most {longest} allowed")
+    need(not re.search(r"[<>\x00-\x1f]|https?://|\S@\S", value), f"{where}: contains markup, a link, an email or a line break")
+    return value
+
+
+def items(value, fewest, most, where):
+    need(isinstance(value, list) and fewest <= len(value) <= most, f"{where}: needs {fewest} to {most} entries")
+    return value
+
+
+def contains(form, german):
+    return re.search(rf"(?<!\w){re.escape(form)}(?!\w)", german) is not None
+
+
+def build_story(story, day, number):
+    where = f"story {number}"
+    fields(story, ["title", "titleDe", "topic", "kind", "summary", "summaryDe", "links", "body", "whyItMatters", "glossary"], where)
+    for name, longest in [("title", 90), ("titleDe", 90), ("topic", 20), ("summary", 260), ("summaryDe", 260)]:
+        text(story[name], longest, f"{where} {name}")
+    need(story["kind"] in KINDS, f"{where} kind: must be one of {sorted(KINDS)}")
+
+    for link in items(story["links"], 1, 5, f"{where} links"):
+        fields(link, ["title", "url"], f"{where} link")
+        text(link["title"], 90, f"{where} link title")
+        need(isinstance(link["url"], str) and re.fullmatch(r"https://[\w.-]+\.[a-z]{2,}(/[!-;=?-~]*)?", link["url"]),
+             f"{where} link url: must be a plain https address")
+    need(len({link["url"] for link in story["links"]}) == len(story["links"]), f"{where} links: same address twice")
+
+    # Sentence ids are unique across all editions. Mixed mode switches language with every sentence.
+    count = 0
+    def paragraphs(name, most):
+        nonlocal count
+        result = []
+        for paragraph in items(story[name], 1, most, f"{where} {name}"):
+            sentences = []
+            for sentence in items(paragraph, 1, 6, f"{where} {name} paragraph"):
+                fields(sentence, ["de", "en"], f"{where} {name} sentence")
+                count += 1
+                sentences.append({
+                    "id": int(day.strftime("%Y%m%d")) * 1000 + number * 100 + count,
+                    "mixed": "en" if count % 2 else "de",
+                    "de": text(sentence["de"], 180, f"{where} German sentence {count}"),
+                    "en": text(sentence["en"], 200, f"{where} English sentence {count}"),
+                })
+            result.append(sentences)
+        return result
+
+    body = paragraphs("body", 6)
+    need(5 <= count <= 16, f"{where} body: {count} sentences, 5 to 16 allowed")
+    body_count = count
+    why = paragraphs("whyItMatters", 2)
+    need(count - body_count <= 4, f"{where} whyItMatters: at most 4 sentences")
+
+    german = [s["de"] for p in body + why for s in p]
+    seen = set()
+    for entry in items(story["glossary"], 5, 30, f"{where} glossary"):
+        fields(entry, ["forms", "headword", "meaning"], f"{where} glossary entry")
+        text(entry["headword"], 60, f"{where} headword")
+        text(entry["meaning"], 80, f"{where} meaning")
+        for form in items(entry["forms"], 1, 6, f"{where} forms of {entry['headword']}"):
+            text(form, 80, f"{where} form")
+            need(any(contains(form, s) for s in german), f"{where} glossary: '{form}' is not in the German text")
+            need(form.lower() not in seen, f"{where} glossary: '{form}' is listed twice")
+            seen.add(form.lower())
+
+    checked = f"{day.day} {day.strftime('%B %Y')}"
+    return {"id": f"{day}-{number}", "date": str(day),
+            "source": f"Written with AI for this app. Sources checked on {checked}.",
+            **story, "body": body, "whyItMatters": why}
+
+
+def build_edition(path, today):
+    try:
+        day = date.fromisoformat(path.stem)
+    except ValueError:
+        raise Problem("file name must be a day, such as 2026-12-31.json")
+    need(day <= today, "the day is in the future")
+    try:
+        edition = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise Problem(f"not valid JSON: {error}")
+    fields(edition, ["word", "stories"], "edition")
+    stories = [build_story(s, day, n) for n, s in enumerate(items(edition["stories"], 1, 5, "stories"), 1)]
+    need(any(edition["word"] == g["headword"] for s in stories for g in s["glossary"]),
+         "word: must be a headword from one of the glossaries")
+    return stories, edition["word"]
+
+
+def build(folder, today):
+    """Returns the content of latest.json and the problems found, newest edition first."""
+    stories, words, problems = [], {}, []
+    for path in sorted(folder.glob("*"), reverse=True):
+        if path.name.startswith("."):
+            continue
+        try:
+            need(path.suffix == ".json", "only .json files belong here")
+            new, word = build_edition(path, today)
+        except Problem as problem:
+            problems.append(f"{path.name}: {problem}")
+            continue
+        if today - date.fromisoformat(path.stem) < timedelta(days=KEEP_DAYS):
+            stories += new
+            words[path.stem] = word
+    return {"stories": stories, "words": words}, problems
+
+
+if __name__ == "__main__":
+    # Two hours ahead of UTC, so an early morning in Berlin already counts as the new day.
+    today = (datetime.now(timezone.utc) + timedelta(hours=2)).date()
+    latest, problems = build(ROOT / "editions", today)
+    if latest["stories"]:
+        (ROOT / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"latest.json: {len(latest['stories'])} stories from {len(latest['words'])} days")
+    for problem in problems:
+        print(f"LEFT OUT {problem}")
+    sys.exit(1 if problems else 0)
